@@ -140,7 +140,6 @@ func handle_stat(delta):
 			print("worked")
 			handle_run(direction)
 		mc_state.SLIDE:
-			print("working")
 			handle_slide()
 		mc_state.CLIMB:
 			hang_ledge(delta)

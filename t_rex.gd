@@ -23,6 +23,7 @@ func _physics_process(delta: float) -> void:
 	var distance = Vector2.ZERO
 	if (direction == "right" and idle_detect_right.is_colliding()) or (direction == "left" and idle_detect_left.is_colliding()):
 		is_ground = true
+		print("working")
 	else:
 		is_ground = false
 	if is_mc and is_ground:
