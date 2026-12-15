@@ -38,6 +38,11 @@ func handle_state():
 			velocity = Vector2.ZERO
 		dino_state.RUN:
 			handle_run()
+		dino_state.ATTACK:
+			handle_attack()
+
+func handle_attack():
+	pass
 
 func handle_run():
 	var distance = (get_tree().get_first_node_in_group("mc").global_position - global_position).normalized()
@@ -66,8 +71,11 @@ func _on_attack_range_body_exited(body: Node2D) -> void:
 
 
 func _on_dodge_rang_body_entered(body: Node2D) -> void:
+	current_state = dino_state.ATTACK
 	if body.is_in_group("mc") and body.current_stat == body.mc_state.SLIDE  :
 		add_collision_exception_with(body)
+	elif body.is_in_group("mc") and body.current_stat != body.mc_state.SLIDE:
+		print("died")
 
 
 func _on_dodge_rang_body_exited(body: Node2D) -> void:
