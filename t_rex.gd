@@ -21,7 +21,7 @@ var current_state = dino_state.STOP
 
 func _physics_process(delta: float) -> void:
 	var distance = Vector2.ZERO
-	if idle_detect_left.is_colliding() or idle_detect_right.is_colliding():
+	if idle_detect_left.is_colliding() and idle_detect_right.is_colliding():
 		is_ground = true
 	else:
 		is_ground = false
