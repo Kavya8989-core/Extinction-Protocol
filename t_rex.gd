@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 var is_mc = false
 var is_ground = false
+var can_attack = false
 const SPEED = 200
 const JUMP_VELOCITY = -400.0
 var direction = ""
@@ -20,13 +21,16 @@ var current_state = dino_state.STOP
 
 
 func _physics_process(delta: float) -> void:
+	print(current_state)
 	var distance = Vector2.ZERO
 	if idle_detect_left.is_colliding() and idle_detect_right.is_colliding():
 		is_ground = true
 	else:
 		is_ground = false
-	if is_mc and is_ground:
+	if is_mc and is_ground and can_attack == false:
 		current_state = dino_state.RUN
+	elif can_attack == true:
+		current_state = dino_state.ATTACK
 	else:
 		current_state = dino_state.STOP
 	handle_state()
@@ -42,7 +46,12 @@ func handle_state():
 			handle_attack()
 
 func handle_attack():
-	pass
+	if direction == "right":
+		dino.play("attack")
+		dino.flip_h = false
+	elif direction == "left":
+		dino.play("attack")
+		dino.flip_h = true
 
 func handle_run():
 	var distance = (get_tree().get_first_node_in_group("mc").global_position - global_position).normalized()
@@ -51,9 +60,11 @@ func handle_run():
 	if velocity.x > 0:
 		dino.play("running")
 		dino.flip_h = false
+		direction = "right"
 	if velocity.x < 0 :
 		dino.play("running")
 		dino.flip_h = true
+		direction = "left"
 	
 	
 	
@@ -71,7 +82,8 @@ func _on_attack_range_body_exited(body: Node2D) -> void:
 
 
 func _on_dodge_rang_body_entered(body: Node2D) -> void:
-	current_state = dino_state.ATTACK
+	if body.is_in_group("mc"):
+		can_attack = true
 	if body.is_in_group("mc") and body.current_stat == body.mc_state.SLIDE  :
 		add_collision_exception_with(body)
 	elif body.is_in_group("mc") and body.current_stat != body.mc_state.SLIDE:
