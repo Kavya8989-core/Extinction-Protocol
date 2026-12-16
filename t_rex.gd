@@ -8,6 +8,7 @@ extends CharacterBody2D
 var is_mc = false
 var is_ground = false
 var can_attack = false
+var attack_cout = 0
 const SPEED = 200
 const JUMP_VELOCITY = -400.0
 var direction = ""
@@ -49,6 +50,7 @@ func handle_attack():
 	var distance = (get_tree().get_first_node_in_group("mc").global_position - global_position).normalized()
 	velocity = distance * SPEED
 	move_and_slide()
+	can_attack = false
 	if direction == "right":
 		dino.play("attack")
 		dino.flip_h = false
