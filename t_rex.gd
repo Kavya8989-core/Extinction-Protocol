@@ -46,6 +46,9 @@ func handle_state():
 			handle_attack()
 
 func handle_attack():
+	var distance = (get_tree().get_first_node_in_group("mc").global_position - global_position).normalized()
+	velocity = distance * SPEED
+	move_and_slide()
 	if direction == "right":
 		dino.play("attack")
 		dino.flip_h = false
